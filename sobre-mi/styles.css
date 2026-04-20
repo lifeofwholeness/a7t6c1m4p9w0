@@ -1,0 +1,414 @@
+@font-face {
+  font-family: 'logo-title';
+  src: url('/../src/fonts/Merriweather_48pt_SemiCondensed-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'logo-subtitle';
+  src: url('/../src/fonts/CormorantGaramond-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ---------- BANNER ---------- */
+
+.divider {
+    height: 2px;
+    width: 40%;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: rgb(218, 218, 218);
+}
+
+/* ------------ ABOUT ME TEXT SECTION -------- */
+
+.about-title {
+    margin-top: 64px;
+    font-size: 32px;
+    font-family: "Andada Pro", serif;
+    font-weight: 600;      
+}
+
+.about-description {
+    margin-top: 16px;
+    font-size: 22px;
+    font-family: "Andada Pro", serif;
+    font-weight: 400;          
+}
+
+.about-text {
+    width: 100%;
+}
+
+.about {
+    display: flex;
+    flex-direction: row;
+}
+
+.about-image {
+    width: fit-content;
+    height: fit-content;
+    align-items: center;
+    align-content: start;
+    justify-items: end;
+    justify-content: end;
+    text-align: end;    
+}
+
+.image-text {
+    float: right;
+    border-color: #ac5318;
+    border-width: 2px;
+    border-style: solid;
+    margin-left: 24px;
+    margin-bottom: 24px;
+    max-width: 360px;
+}
+
+
+
+/* ------------ MISSION-VISION-VALUES GRADIENT -------- */
+
+#iconMission { -webkit-mask-image: url("/../src/icons/mission.png"); mask-image: url("../src/icons/mission.png"); }
+#iconVision { -webkit-mask-image: url("../src/icons/vision.png"); mask-image: url("../src/icons/vision.png"); }
+#iconValues { -webkit-mask-image: url("../src/icons/values.png"); mask-image: url("../src/icons/values.png"); }
+
+#iconMission, #iconVision, #iconValues {
+    width: 50%;
+    height: 200px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #ff0000, #0000ff);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* ---------- MISSION SECTION ---------- */
+
+main {
+    width: 80%;
+    margin: 0 auto;
+    height: fit-content;
+    margin-top: 48px;
+}
+
+.mission {
+    margin-top: 64px;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    padding-top: 84px;
+    padding-bottom: 84px;    
+}
+
+.mission-image {
+    display: flex;
+    flex-direction: row;
+    width: 25%;
+    align-items: center;
+    justify-content: center;
+}
+
+.mission-image img {
+    width: 40%;
+}
+
+.mission-line {
+    width: 2px;
+    background-color: rgb(208, 137, 255);
+    position: absolute;
+    top: 15%; /* Empieza desde la parte superior del contenedor */
+    bottom: 15%; /* Termina en la parte inferior del contenedor */
+    left: 25%;    
+}
+
+.mission-text {
+    width: 75%;
+    align-content: center;
+    margin-left: 64px;
+}
+
+.mission-title {
+    font-size: 52px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;            
+}
+
+.mission-description {
+    margin-top: 32px;
+    font-size: 28px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;            
+}
+
+
+/* ---------- VISION SECTION ---------- */
+
+.vision {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    padding-top: 84px;
+    padding-bottom: 84px;    
+}
+
+.vision-image {
+    display: flex;
+    flex-direction: row;
+    width: 25%;
+    align-items: center;
+    justify-content: center;
+}
+
+.vision-image img {
+    width: 40%;
+}
+
+.vision-line {
+    width: 2px;
+    background-color: rgb(208, 137, 255);
+    position: absolute;
+    top: 15%; /* Empieza desde la parte superior del contenedor */
+    bottom: 15%; /* Termina en la parte inferior del contenedor */
+    right: 25%;    
+}
+
+.vision-text {
+    width: 75%;
+    align-content: center;
+    margin-right: 64px;
+}
+
+.vision-title {
+    font-size: 52px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;            
+}
+
+.vision-description {
+    margin-top: 32px;
+    font-size: 28px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;            
+}
+
+
+/* ---------- VALUES SECTION ---------- */
+
+.values {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    padding-top: 84px;
+    padding-bottom: 84px;    
+}
+
+.values-image {
+    display: flex;
+    flex-direction: row;
+    width: 25%;
+    align-items: center;
+    justify-content: center;
+}
+
+.values-image img {
+    width: 40%;
+}
+
+.values-line {
+    width: 2px;
+    background-color: rgb(208, 137, 255);
+    position: absolute;
+    top: 15%; /* Empieza desde la parte superior del contenedor */
+    bottom: 15%; /* Termina en la parte inferior del contenedor */
+    left: 25%;    
+}
+
+.values-text {
+    width: 75%;
+    align-content: center;
+    margin-left: 64px;
+}
+
+.values-title {
+    font-size: 52px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;            
+}
+
+.values-description {
+    margin-top: 32px;
+    font-size: 28px;
+    font-style: normal;     
+    font-family: "Andada Pro", serif;
+    font-weight: 400;      
+    list-style-type: disc; /* El punto automático */
+    padding-left: 20px;
+}
+
+.values-description li {
+    margin-bottom: 8px;
+}
+
+.vision-image-mbl {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden!important;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    .about-title {
+        margin: 0 auto;
+        text-align: center;
+        width: 100%;
+    }
+
+    .about-description {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .image-text {
+        float: none;
+        border-color: #ac5318;
+        border-width: 2px;
+        border-style: solid;
+        max-width: 300px;
+        margin: 0 auto;
+        margin-bottom: 24px;
+    }
+
+    .mission-line,
+    .vision-line,
+    .values-line {
+        display: none;
+    }
+
+    .mission, .vision, .values {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 32px 0;
+    }
+
+    .vision-image-mbl {
+        display: flex;
+    }
+
+    .vision-image {
+        display: none;
+    }
+
+    .mission-image, .vision-image-mbl, .values-image {
+        display: flex;
+        flex-direction: row;
+        width: 70%;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .mission-text, .vision-text, .values-text {
+        width: 90%;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .mission-title, .vision-title, .values-title {
+        font-size: 38px;
+        font-family: "Andada Pro", serif;
+        font-weight: 600;            
+    }
+
+    .mission-description, .vision-description {
+        margin-top: 16px;
+        font-size: 24px;
+        font-style: normal;     
+        font-family: "Andada Pro", serif;
+        font-weight: 400;            
+    }
+
+    .values-description {
+        text-align: start;
+        font-size: 22px;
+    }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden!important;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    .about-title {
+        margin: 0 auto;
+        text-align: center;
+        width: 100%;
+    }
+
+    .mission-image, .vision-image-mbl, .values-image {
+        width: 30%;
+    }
+
+    .mission-text, .vision-text, .values-text {
+        width: 70%;
+        margin: 0 auto;
+    }
+
+    .mission-title, .vision-title, .values-title {
+        font-size: 38px;
+        font-family: "Andada Pro", serif;
+        font-weight: 600;
+    }
+
+    .mission-description, .vision-description {
+        margin-top: 16px;
+        font-size: 24px;
+        font-style: normal;     
+        font-family: "Andada Pro", serif;
+        font-weight: 400;            
+    }
+
+    .values-description {
+        font-size: 22px;
+    }
+}

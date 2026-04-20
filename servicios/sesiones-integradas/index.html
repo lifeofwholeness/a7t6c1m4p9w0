@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title> Minna Alaya </title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="../../codes/header.css">
+        <link rel="stylesheet" href="../../codes/footer.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    </head>
+    <body style="display: none;">
+        <div id="header"> </div>
+
+        <main>
+            <div class="first-row">
+                <div class="titles">
+                    <div class="title">
+                        Sesiones Integradas
+                    </div> 
+
+                    <div class="description">
+                        Una propuesta que integra el Acompañamiento consciente con la energía del Reiki, 
+                        creando un espacio de contención, escucha profunda y armonización. Estas sesiones 
+                        permiten abordar lo que estás transitando desde un enfoque integral, conectando 
+                        con tu sentir, tu energía y tu propio ritmo de transformación. A través de la 
+                        palabra, la presencia y el trabajo energético, se acompaña cada proceso de 
+                        manera respetuosa y personalizada.
+
+                        <br> <br>
+                        Las sesiones integradas pueden brindar mayor claridad emocional, alivio del
+                        estrés, sensación de equilibrio y conexión interna, favoreciendo el bienestar 
+                        en los planos físico, emocional y energético. Son un espacio para detenerte, 
+                        escucharte y reconectar con vos misma/o, fortaleciendo recursos internos y 
+                        promoviendo una mayor conciencia de lo que necesitás en este momento.
+
+                        <br><br>
+                        Se recomiendan especialmente en momentos de cambio, confusión, agotamiento 
+                        emocional, procesos personales profundos o cuando sentís que necesitás un 
+                        acompañamiento más completo que contemple tanto la palabra como la energía. 
+                        Cada sesión se adapta a tu momento vital, acompañando con sensibilidad y 
+                        coherencia lo que esté emergiendo.
+                    </div>
+                </div>
+            </div>     
+
+            <div class="s-row">
+                <div class="section">
+                    <div class="title">
+                        Cómo es una sesión integrada en este espacio
+                    </div>
+                    <div class="description">
+                        La sesión integrada tiene una duración aproximada de 90 minutos y está pensada 
+                        como un proceso cuidado, fluido y respetuoso de tu ritmo. Comenzamos con un 
+                        primer momento de escucha profunda, de alrededor de 40 minutos, donde a través 
+                        de la palabra, la presencia y el acompañamiento consciente, exploramos lo que 
+                        estás transitando, lo que necesita ser expresado y aquello que pide atención 
+                        en este momento. 
+                        
+                        <br> <br>
+                        Luego pasamos a un espacio de armonización energética de aproximadamente 25 
+                        minutos de Reiki a distancia. Este momento permite integrar lo trabajado 
+                        previamente, favorecer la relajación, liberar tensiones y acompañar el 
+                        movimiento energético que se haya despertado durante la charla.
+
+                        <br> <br>
+                        Finalmente, retomamos la conversación durante unos 25 minutos o más, según 
+                        sea necesario, para realizar un cierre armonioso de la sesión. Este último 
+                        tramo está orientado a integrar la experiencia, registrar sensaciones, 
+                        aportar claridad y acompañar lo que haya emergido, dejando un espacio de 
+                        contención y conciencia antes de finalizar.
+
+                        <br> <br>
+                        Cada sesión es única y se adapta a tus necesidades, priorizando siempre un 
+                        acompañamiento integral que contemple tanto la palabra como la energía, en 
+                        un marco de cuidado, presencia y respeto.
+
+                    </div>
+                </div>
+            </div>                
+
+            <div class="epilogue">
+                <div class="e-text">
+                    Cada sesión se adapta a tu momento vital.
+                    No hay un número fijo de encuentros: el proceso se despliega de manera orgánica,
+                    según lo que necesites. <br> <br>
+                    Si sentís que este espacio es para vos, te acompaño.
+                </div>
+
+                <a href="../reservar-turno/" class="e-readmore">
+                    Reservar una sesión
+                </a>
+            </div>
+
+            <div class="e-divider"></div>
+
+            <div class="disclaimer">
+                <b>Importante</b>: Este acompañamiento no sustituye tratamientos médicos ni psicológicos,
+                sino que los complementa desde una dimensión consciente y espiritual.
+            </div>
+
+        </main>
+    
+        <div id="footer"> </div>
+        
+    </body>
+
+    <script>
+        Promise.all([
+            fetch('../../codes/header.html').then(res => res.text()),
+            fetch('../../codes/footer.html').then(res => res.text())
+        ])
+        .then(([headerHtml, footerHtml]) => {
+            document.getElementById('header').innerHTML = headerHtml;
+            document.getElementById('footer').innerHTML = footerHtml;
+        })
+        .then(() => {
+            // Esperar al siguiente ciclo del event loop para asegurar que el DOM esté actualizado
+            setTimeout(() => {
+                const scripts = [
+                    "../../codes/header"
+                ];
+
+                function loadScriptsSequentially(scripts, index = 0) {
+                    if (index >= scripts.length) return;
+
+                    const script = document.createElement("script");
+                    script.src = scripts[index] + ".js";
+                    script.defer = true; // Asegura que se ejecute después del DOM
+                    script.onload = () => loadScriptsSequentially(scripts, index + 1);
+                    script.onerror = () => console.error(`Error loading ${scripts[index]}`);
+                    document.body.appendChild(script);
+                }
+
+                loadScriptsSequentially(scripts);
+
+            }, 0); // Esto asegura que el DOM esté listo
+
+            // Este timeout es para que el body aparezca cuando ya se haya cargado el navbar/footer
+            // y también se haya actualizado el idioma al que tenga el usuario
+            setTimeout(() => { 
+                document.body.style.display = 'block';
+            }, 200);
+        });
+    </script>
+
+</html>

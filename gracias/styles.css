@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'logo-title';
+  src: url('/../src/fonts/Merriweather_48pt_SemiCondensed-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'logo-subtitle';
+  src: url('/../src/fonts/CormorantGaramond-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.divider {
+    height: 2px;
+    width: 40%;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: rgb(218, 218, 218);
+}
+
+/* -------------- main -------------- */
+
+main {
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 64px;    
+}
+
+.title-text {    
+    font-size: 32px;
+    width: 100%;
+    text-align: center;
+    margin-top: 32px;
+    font-family: "Nunito", sans-serif;;
+    font-weight: 600;
+}
+
+.subtitle-text {
+  margin-top: 16px;
+    font-size: 24px;
+    text-align: center;
+    font-family: "Nunito", sans-serif;
+}

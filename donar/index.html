@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title> Minna Alaya </title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="../codes/header.css">
+        <link rel="stylesheet" href="../codes/footer.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Andada+Pro:ital,wght@0,400..840;1,400..840&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div id="header"> </div>
+
+        <main>
+            <div class="title">
+                Donar
+            </div>
+
+            <div class="ps">
+                <p>
+                    Gracias por llegar hasta acá y por considerar
+                    acompañar este espacio con tu aporte.
+                </p>
+                <p>
+                    Cada contribución es un gesto valioso que ayuda
+                    a sostener este camino de Acompañamiento
+                    Consciente y sesiones de Reiki, permitiendo que
+                    siga creciendo y estando disponible para todas
+                    las personas que lo necesiten.
+                </p>
+                <p>
+                    Tu contribución no solo apoya lo material, sino
+                    que también es una forma de intercambio
+                    energético que nutre y fortalece este camino
+                    compartido.
+                </p>
+            </div>
+
+            <div class="buttons-donate">
+                <div class="buttons-title"> Opciones de Pago Disponibles</div>
+
+                <div class="button-subtitle"> Desde Argentina:</div>
+
+                <div class="donate-op-container mp">
+                    <div class="btn-container mp">
+                        <img src="../src/social-logos/logo-mp.png" draggable="false"/>
+                        <a target="_blank" href="https://link.mercadopago.com.ar/juntoavos">
+                            <div class="btn-label mp"> Donar </div>
+                        </a>
+                    </div>
+
+                    <div class="btn-op-description">
+                        Podés donar en pesos a través de Mercado Pago Argentina. Abarca todos los medios
+                        de pago disponibles (tarjeta de crédito, débito y prepaga, efectivo,
+                        transferencia, depósito, Televentas, Mercado Crédito, dinero en
+                        Mercado Pago)
+                    </div>
+
+                </div>
+
+                <div class="donate-divider"></div>
+
+                <div class="button-subtitle"> Desde cualquier país:</div>
+
+                <div class="donate-op-container kf">
+                    <div class="btn-container kf">
+                        <img src="../src/social-logos/logo-kofi.png" draggable="false"/>
+                        <a target="_blank" href="https://ko-fi.com/juntoavos">
+                            <div class="btn-label kf"> Donar </div>
+                        </a>
+                    </div>
+
+                    <div class="btn-op-description">
+                        Podés donar en dólares, euros, o con tu moneda local desde cualquier parte
+                        del mundo. Abarca pagos a través de PayPal y tarjetas de crédito
+                        o débito internacionales (Visa, MasterCard, American Express).
+                        No es necesario crear una cuenta en Ko-fi para realizar el pago.
+                    </div>
+
+                </div>
+           
+            </div>
+
+            <div class="thanks">
+                Gracias por confiar, por estar y por ser parte.
+            </div>
+
+            <div class="thanks-img">
+                <img src="../src/icons/love.png" draggable="false" />
+            </div>
+
+        </main>
+    
+        <div id="footer"> </div>
+        
+    </body>
+
+    <script>
+        Promise.all([
+            fetch('../codes/header.html').then(res => res.text()),
+            fetch('../codes/footer.html').then(res => res.text())
+        ])
+        .then(([headerHtml, footerHtml]) => {
+            document.getElementById('header').innerHTML = headerHtml;
+            document.getElementById('footer').innerHTML = footerHtml;
+        })
+        .then(() => {
+            // Esperar al siguiente ciclo del event loop para asegurar que el DOM esté actualizado
+            setTimeout(() => {
+                const scripts = [
+                    "../codes/header"
+                ];
+
+                function loadScriptsSequentially(scripts, index = 0) {
+                    if (index >= scripts.length) return;
+
+                    const script = document.createElement("script");
+                    script.src = scripts[index] + ".js";
+                    script.defer = true; // Asegura que se ejecute después del DOM
+                    script.onload = () => loadScriptsSequentially(scripts, index + 1);
+                    script.onerror = () => console.error(`Error loading ${scripts[index]}`);
+                    document.body.appendChild(script);
+                }
+
+                loadScriptsSequentially(scripts);
+
+            }, 0); // Esto asegura que el DOM esté listo
+
+            // Este timeout es para que el body aparezca cuando ya se haya cargado el navbar/footer
+            // y también se haya actualizado el idioma al que tenga el usuario
+            setTimeout(() => { 
+                document.body.style.visibility = 'visible';
+            }, 200);
+        });
+    </script>
+
+</html>

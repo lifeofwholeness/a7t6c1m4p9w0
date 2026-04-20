@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Contactanos</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="../codes/header.css">
+        <link rel="stylesheet" href="../codes/footer.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+        <!-- Flatpickr -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="material_pink.css">
+        <!--
+            <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_orange.css">             
+        -->
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+
+    </head>
+
+    <body style="display: none;">
+
+        <div id="header"> </div>
+
+        <div class="step-container" id="stepcontainer">
+
+            <form id="formTag" class="form visible">
+
+                <div id="step1" class="form-content interview invisible">
+                    <div class="i-content">
+                        <div class="i-advice">
+                            Antes de solicitar una sesión necesitamos tu aprobación de este
+                            Acuerdo de Participación y de la Política de Privacidad.
+                            ¡Gracias!
+                        </div>
+                        <div class="i-title">
+                            Acuerdo de Participación
+                        </div>
+                        <div class="i-description">
+                            Al ingresar a este espacio y solicitar una sesión, declaro que: <br><br>
+
+                            <div class="item">
+                                <span class="violetdot">•</span>
+                                <p>Soy mayor de edad y elijo estar aquí desde mi propia voluntad. </p>
+                            </div>
+
+                            <div class="item">
+                                <span class="violetdot">•</span>
+                                <p>Llego a este encuentro con respeto, presencia y responsabilidad
+                                personal.</p>
+                            </div>
+
+                            <div class="item">
+                                <span class="violetdot">•</span>
+                                <p>Entiendo que este acompañamiento es un espacio de escucha y
+                                consciencia, y no sustituye tratamientos médicos o terapéuticos.
+                                </p>
+                            </div>
+
+                            <div class="item">
+                                <span class="violetdot">•</span>
+                                <p>Me comprometo a cuidar este espacio, honrando el respeto, la
+                                sinceridad y la apertura. </p>
+                            </div>                            
+
+                            <div class="checkboxes">
+
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="check1">
+                                    <span class="checkmark"></span>
+                                    Declaro que he leído este Acuerdo de Participación
+                                </label>
+
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="check2">
+                                    <span class="checkmark"></span>
+                                    <div>
+                                        <span class="text">
+                                        Declaro que he leído la
+                                        </span>
+                                        <a href="../politicas-de-privacidad/" target="_blank" class="hiperlink" style="margin-left: -5px;"> Política de Privacidad</a>
+                                    </div>
+                                </label>
+
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="check3">
+                                    <span class="checkmark"></span>
+                                    <div>
+                                        <span class="text">
+                                        Declaro que he leído los
+                                        </span>
+                                        <a href="../terminos-de-servicio/" target="_blank" class="hiperlink" style="margin-left: -5px;"> Términos de Servicio</a>
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="i-buttons">
+                            <div class="i-button-interview">
+                                <button id="btnContinuar2Checks" type="button" class="i-button" style="border: none;" disabled>
+                                    Continuar
+                                </button>
+                                <div id="loader" class="loader hidden"></div>
+                            </div>
+                        </div>
+
+                        <!--
+                            <div class="i-buttons">
+                                <div class="i-button-interview">
+                                    <button id="btnReservarEntrevista" type="button" class="i-button" style="border: none;">
+                                        Reservar entrevista
+                                    </button>
+                                </div>
+                                <div class="i-button-turno">
+                                    ¿Ya hiciste la entrevista? Si ya la hiciste <span id="btnReservarTurno" href="#">agendá una sesión acá</span>
+                                </div>
+                            </div>
+                        -->
+
+                    </div>
+                </div>
+
+
+                <div id="step2" class="form-content invisible">
+
+                    <!-- <div class="form-content"> -->
+                        <div id="s2BackButton" class="back-button">
+                            <button type="button" class="back-btn"> &lt; Volver </button>
+                        </div>
+
+                        <div id="s2Title" class="form-title">
+                            Reservar Sesión
+                        </div>
+
+                        <div class="form-divider"> </div>
+
+                        <div class="f-row" id="s2NameLastname">
+                            <!-- Nombre --> 
+                            <div class="f-name">
+                                <label for="nombre"> Nombre <span class="asterisk">*</span></label> 
+                                <input type="text" id="fname" name="entry.0" autocomplete="off" required> 
+                            </div>
+
+                            <!-- Apellido -->
+                            <div class="f-lastname">
+                                <label for="apellido"> Apellido <span class="asterisk">*</span></label>
+                                <input type="text" id="flastname" name="entry.0" autocomplete="off" required> 
+                            </div>
+                        </div>
+
+                        <div class="f-row" id="f-row2">
+                            <!-- Fecha de Nacimiento -->
+                            <div class="f-birthdate" id="s2Birthdate">
+                                <label for="birthdate"> Fecha de Nacimiento <span class="asterisk">*</span></label>
+                                <input type="date" id="fbirthdate" name="entry.0" placeholder="dd / mm / aaaa" pattern="\d{2}/\d{2}/\d{4}" required> 
+                            </div>  
+
+                            <!-- Apellido --> 
+                            <div class="f-email" id="s2Email">
+                                <label for="email"> Email <span class="asterisk">*</span></label> 
+                                <input type="email" id="femail" name="entry.0" autocomplete="off" required> 
+                            </div>
+
+                            <!-- Código --> 
+                            <div class="f-inumber" id="s2inumber" style="display: none">
+                                <label for="inumber"> Código de Entrevista <span class="asterisk">*</span></label> 
+                                <input type="text" id="finumber" name="entry.0" required> 
+                            </div>                          
+                        </div> 
+
+                        <div class="f-row" id="s2CountryCity">
+                            <!-- Pais --> 
+                            <div class="f-country">
+                                <label for="country"> País <span class="asterisk">*</span></label> 
+                                <input type="text" id="fcountry" name="entry.0" autocomplete="off" required> 
+                            </div>
+
+                            <!-- Ciudad --> 
+                            <div class="f-city">
+                                <label for="city"> Cuidad </label> 
+                                <input type="text" id="fcity" name="entry.0" autocomplete="off"> 
+                            </div>                    
+                        </div>  
+
+                        <div class="f-row" id="s2whatSpace">
+                            <!-- Mensaje --> 
+                            <div class="f-message">
+                                <label for="message"> ¿Qué te trae a este espacio?</label> 
+                                <textarea type="text" id="fwhatSpace" name="entry.0" rows="5" placeholder="Si querés podés contarme brevemente con palabras simples."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="f-row" id="s2howSpace">
+                            <!-- Mensaje --> 
+                            <div class="f-message">
+                                <label for="message"> ¿Cómo llegaste a este espacio?</label> 
+                                <textarea type="text" id="fhowSpace" name="entry.0" rows="5" placeholder="Ej: Recomendación, redes sociales."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="f-row" id="s2whatSession">
+                            <!-- Sesion -->
+                            <div class="f-session">
+                                <div class="f-options-title">
+                                    Elegí un turno para:
+                                </div>
+                                <input name="entry.0" id="ftypeSession" value="0">
+                                <ul class="f-options">
+                                    <li>
+                                        <input type="radio" id="Reiki" name="session" value="reiki">
+                                        <label for="Reiki"> Reiki </label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" id="Accompaniment" name="session" value="accompaniment">
+                                        <label for="Accompaniment"> Acompañamiento Consciente </label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" id="Full-session" name="session" value="integrated">
+                                        <label for="Full-session"> Sesion integrada </label>                                
+                                    </li>
+                                    <!--
+                                        <li>
+                                            <input type="radio" id="Interview" name="session" value="interview">
+                                            <label for="Interview"> Entrevista </label>                                
+                                        </li>
+                                    -->
+                                </ul>                            
+                            </div>
+                        </div>
+
+                        <div class="f-row" id="f-row6">
+                            <div class="f-date">
+                                <label for="date"> <span id="s2DateSessionText"> Elegí una fecha para la sesión </span> <span class="asterisk">*</span></label>
+                                <input type="date" id="flatpickrdate" name="entry.0" placeholder="dd / mm / aaaa" pattern="\d{2}/\d{2}/\d{4}" required disabled> 
+                                <small id="errorMsg" style="color:red; display:none;">Primero elige una opción arriba</small>
+                            </div>
+                        </div>
+
+                        <div class="f-row" id="fRowHours">
+                            <input name="entry.0" id="fihour" value="0">
+                            <span id="rowHoursTitle" style="display: none;"> Seleccioná un horario </span>
+                            <ul id="fRowHoursOptions" class="f-hour-options">                                                     
+                                <!--
+                                    <li>-->
+                                        <!-- el id debe coincidir con el for del label -->
+                                        <!-- el label tiene que estar inmediatamente después del input -->
+                                    <!--    <input id="hour-12" type="radio" name="hours" value="12:00">
+                                        <label for="hour-12"> 12:00 </label>    
+                                    </li>
+                                    <li>
+                                        <input id="hour-15" type="radio" name="hours" value="15:00">
+                                        <label for="hour-15"> 15:00 </label>
+                                    </li>
+                                -->
+                            </ul>
+                        </div>
+
+                        <div class="f-row" id="fDateLine">
+                            <!--
+                            Ejemplo de output:
+                            El turno se va a agendar para el día jueves 12 de febrero a las 13:00
+                            -->
+                        </div>
+
+                        <!-- <div class="f-row" id="s2inumber">
+                            Código 
+                            <div class="f-inumber">
+                                <label for="inumber"> Código de Entrevista <span class="asterisk">*</span></label> 
+                                <input type="text" id="finumber" name="entry.0" required> 
+                            </div> 
+                        </div>  -->
+
+                        <div class="t-asterisk">
+                            <span class="asterisk">*</span> Campos obligatorios
+                        </div>
+
+                        <div id="fError" class="f-error">
+                            Por favor, complete todos los campos
+                        </div>
+
+                        <div id="fErrorDate" class="f-error-date">
+                            Por favor, elegí una nueva fecha
+                        </div>
+
+                        <div class="f-button-next" style="text-align: center;">
+                            <button id="btnNexts2" class="f-button" style="border: none;">
+                                Siguiente
+                            </button>
+                        </div>
+    
+
+                        <!--
+                        <div class="f-submit">
+                            <button type="submit" class="f-button" style="border: none;">
+                                Siguiente
+                            </button>
+                        </div>
+                        -->
+                        
+                    <!-- </div> -->
+
+                </div>
+
+                <div id="step3" class="form-content invisible">
+                    <div id="s3BackButton" class="back-button">
+                        <button type="button" class="back-btn"> &lt; Volver </button>
+                    </div>
+
+                    <div id="s3Title" class="s3-title">
+                        Aporte
+                    </div>
+
+                    <div class="s3-currency-container">
+                        <label class="s3-currency-label" for="currency-select">Moneda:</label>
+                        
+                        <div class="s3-custom-select" id="currency-select">
+                            <div class="dropdown-arrow"></div>
+
+                            <div class="s3-select-trigger">
+                                <img src="https://flagcdn.com/w20/ar.png" alt="AR" />
+                                <span>(ARS) Pesos Argentinos</span>
+                                <i class="arrow"></i>
+                            </div>
+                            
+                            <div class="s3-options">
+                                <div class="s3-option selected" data-value="ARS">
+                                    <img src="https://flagcdn.com/w20/ar.png" alt="AR" />
+                                    <span>(ARS) Pesos Argentinos</span>
+                                </div>
+                                <div class="s3-option" data-value="USD">
+                                    <img src="https://flagcdn.com/w20/us.png" alt="US" />
+                                    <span>(USD) Dólar Estadounidense</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="s3-description">
+                        <p>
+                            Las sesiones se realizan con un aporte base pensado de
+                            manera accesible para sostener el espacio y el tiempo
+                            dedicado a cada encuentro.
+                        </p>
+                        <p>
+                            El intercambio consciente es parte del proceso: Permite
+                            valorar el tiempo y la energía compartida, y a la vez
+                            sostener este espacio para que pueda seguir ofreciendo
+                            acompañamiento.
+                        </p>
+                        <p>
+                            Aporte base sugerido: <b id="s3BasePrice">$ 20.000</b>
+                        </p>
+                        <p>
+                            Si sentís aportar un poco más y está dentro de sus
+                            posibilidades, también es bienvenido.
+                        </p>
+
+                        <div class="s3-base"> 
+                            Intercambio:
+                            <span id="currentValue" class="s3-base-amount">
+                                $ 20.000
+                            </span>
+                        </div>
+
+                        <input name="entry.0" id="famount" value="0">
+                    </div>
+
+                    <div class="range-container">
+                        <!-- 
+                        <label for="myRange">Seleccioná un valor:</label>
+                        -->
+
+                        <input type="range" id="myRange" min="18" max="100" value="20" class="slider">
+                        <div class="range-labels">
+                            Deslizá la barra hasta el monto que desees aportar
+                            <!--
+                            <span> $ 15.000 </span>
+                            <span> $ 100.000 </span>
+                            -->
+                        </div>
+                        <!-- 
+                        <div class="value-display">
+                            Valor: <span id="currentValue">20000</span>
+                        </div>
+                        -->
+                    </div>
+
+                    <div id="s3RangeInfo" class="range-info">
+                        El monto está expresado en pesos argentinos (ARS) y el pago lo podés
+                        realizar a través de Mercado Pago Argentina
+                    </div>
+
+                    <div class="s3-contacto">
+                        Para realizar consultas contactarse a través de
+                        <span class="mail">
+                            contacto@juntoavos.com
+                        </span>
+                        <br><br>
+                        Si el aporte base en este momento te resulta difícil, podés escribirme y lo conversamos.
+                    </div>
+
+                    <div class="s3-button-next-container">
+                        <button id="btnNexts3" class="s3-button-next" type="button">
+                            Confirmar
+                        </button>
+                    </div>
+                    
+                    
+                </div>
+
+                <div id="step4" class="form-content invisible">
+
+                    <div id="s4BackButton" class="back-button">
+                        <button type="button" class="back-btn"> &lt; Volver </button>
+                    </div>
+
+                    <div id="s4Title" class="s4-title">
+                        Resumen
+                    </div>
+
+                    <div class="s4-summary-container">
+                        <div id="s4SumID" class="s4-sum id">
+                            Número de Turno: 
+                            <span id="s4SumTextID" class="s4-sumtext id">
+                                [id]
+                            </span>
+                        </div>
+
+                        <div id="s4SumName" class="s4-sum name">
+                            Nombre: 
+                            <span id="s4SumTextName" class="s4-sumtext name">
+                                [name]
+                            </span>
+                        </div>
+
+                        <div id="s4SumLastname" class="s4-sum lastname">
+                            Apellido: 
+                            <span id="s4SumTextLastname" class="s4-sumtext lastname">
+                                [lastname]
+                            </span>
+                        </div>
+
+                        <div id="s4SumBirthdate" class="s4-sum birthdate">
+                            Fecha de Nacimiento: 
+                            <span id="s4SumTextBirthdate" class="s4-sumtext birthdate">
+                                [birthdate]
+                            </span>
+                        </div>
+
+                        <div id="s4SumEmail" class="s4-sum email">
+                            Email: 
+                            <span id="s4SumTextEmail" class="s4-sumtext email">
+                                [email]
+                            </span>
+                        </div>
+
+                        <div id="s4SumCountry" class="s4-sum country">
+                            País: 
+                            <span id="s4SumTextCountry" class="s4-sumtext country">
+                                [country]
+                            </span>
+                        </div>
+
+                        <div id="s4SumCity" class="s4-sum city">
+                            Ciudad: 
+                            <span id="s4SumTextCity" class="s4-sumtext city">
+                                [city]
+                            </span>
+                        </div>
+
+                        <div id="s4SumSession" class="s4-sum session">
+                            Sesión: 
+                            <span id="s4SumTextSession" class="s4-sumtext session">
+                                [session]
+                            </span>
+                        </div>
+
+                        <div id="s4SumSessionDate" class="s4-sum sessionDate">
+                            Fecha de la Sesión: 
+                            <span id="s4SumTextSessionDate" class="s4-sumtext sessionDate">
+                                [sessionDate]
+                            </span>
+                        </div>
+
+                        <div id="s4SumAmount" class="s4-sum amount">
+                            Aporte Elegido: 
+                            <span id="s4SumTextAmount" class="s4-sumtext amount">
+                                [amount]
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="s4-epilogue"> 
+                        Una vez recibido el pago en breve recibirás la confirmación del turno a través de tu correo electrónico
+                        <!-- El turno estará confirmado una vez que realices el pago y envíes el comprobante a contacto@juntoavos.com -->
+                    </div>
+
+                    <div id="s4ErrorDate" class="s4-error-date"> 
+                        La fecha seleccionada ya no está disponible. Por favor, elegí una nueva fecha
+                    </div>
+
+                    <div class="f-submit">
+                        <button id="s4btnEnviar" type="submit" class="f-button" style="border: none;">
+                            <span class="s4-btn-text">Fijar Turno y Pagar</span>
+                            <span class="s4-spinner hidden"></span>
+                            <!--
+                            ¡Recibimos tu solicitud! Tu turno quedará confirmado una vez
+                            que se acredite el pago. Si elegiste efectivo, recordá que
+                            tenés 24 hs para abonar antes de que el turno vuelva a
+                            estar disponible.
+                            -->
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="step5" class="form-content invisible">
+                    <!--
+                        <div id="s5BackButton" class="back-button">
+                            <button type="button" class="back-btn"> &lt; Volver </button>
+                        </div>
+                    -->
+
+                    <div id="s5Title" class="s5-title">
+                        ¡Ya te reservamos el turno!
+                    </div>
+
+                    <div class="s5-p-container">
+                        <div class="s5-p-prebutton">
+                            <p class="s5-p1">
+                                El turno ya está reservado. Por favor, realizá el pago
+                                ingresando el monto que elegiste: 
+                                <span id="s5AmountText" class="s5-amount"> $20.000 </span>   
+                            </p>
+                        </div>
+                        <div id="s5xcontMp" class="s5-x-container mp">
+                            <img src="../src/social-logos/logo-mp.png" draggable="false"/>
+                            <a target="_blank" href="https://link.mercadopago.com.ar/juntoavos">
+                                <div class="s5-x-btn mp"> Pagar </div>
+                            </a>
+                        </div>
+
+                        <div id="s5xnoteMp" class="s5-note mp">
+                            Al presionar "Pagar" serás redirigido al sitio oficial de MercadoPago Argentina
+                            para realizar el pago, el cual tiene todos los medios de pago disponibles   
+                            (tarjeta de crédito, débito y prepaga, efectivo, transferencia, depósito,
+                            Televentas, Mercado Crédito, dinero en Mercado Pago)
+                        </div>
+
+                        <div id="s5xcontKf" class="s5-x-container kf hidden">
+                            <img src="../src/social-logos/logo-kofi.png" draggable="false"/>
+                            <a target="_blank" href="https://ko-fi.com/juntoavos">
+                                <!-- https://ko-fi.com/juntoavos/tip?amount=[amount] -->
+                                <div class="s5-x-btn kf"> Pagar </div>
+                            </a>
+                        </div>
+
+                        <div id="s5xnoteKf" class="s5-note kf hidden">
+                            Al presionar "Pagar" serás redirigido al sitio oficial de Ko-fi.
+                            Podés pagar en dólares, euros, o con tu moneda local desde cualquier
+                            parte del mundo. Abarca pagos a través de PayPal y tarjetas de
+                            crédito o débito internacionales (Visa, MasterCard, American Express).
+                            No es necesario crear una cuenta en Ko-fi para realizar el pago.
+                        </div>
+                        
+                        <div class="s5-epilogue">
+                            En caso de que el pago lo realice un tercero por favor
+                            enviá el comprobante junto con tu nombre a <span class="mail">contacto@juntoavos.com</span>
+                            <!--
+                            <br> Si elegiste efectivo, recordá que tenés 48 hs para abonar antes de que
+                            el turno vuelva a estar disponible.
+                            -->
+                        </div>
+
+                        <div class="s5-epilogue2"> 
+                            Una vez recibido el pago en breve recibirás la confirmación del turno a través de tu correo electrónico.
+                        </div>
+
+                        <div class="s5-thanks">
+                            ¡Muchas gracias!
+                        </div>
+                    </div>
+
+                </div>
+
+            </form>
+        </div>      
+    
+        <div id="footer"> </div>
+
+    </body>
+
+    <script>
+        Promise.all([
+            fetch('../codes/header.html').then(res => res.text()),
+            fetch('../codes/footer.html').then(res => res.text())
+        ])
+        .then(([headerHtml, footerHtml]) => {
+            document.getElementById('header').innerHTML = headerHtml;
+            document.getElementById('footer').innerHTML = footerHtml;
+        })
+        .then(() => {
+            // Esperar al siguiente ciclo del event loop para asegurar que el DOM esté actualizado
+            setTimeout(() => {
+                const scripts = [
+                    "../codes/header",
+                    "db",
+                    "check"
+                ];
+
+                function loadScriptsSequentially(scripts, index = 0) {
+                    if (index >= scripts.length) return;
+
+                    const script = document.createElement("script");
+                    script.src = scripts[index] + ".js";
+                    if (scripts[index] == "db") {
+                        script.type = "module";
+                    }
+                    script.defer = true; // Asegura que se ejecute después del DOM
+                    script.onload = () => loadScriptsSequentially(scripts, index + 1);
+                    script.onerror = () => console.error(`Error loading ${scripts[index]}`);
+                    document.body.appendChild(script);
+                }
+
+                loadScriptsSequentially(scripts);
+
+            }, 0); // Esto asegura que el DOM esté listo
+
+            // Este timeout es para que el body aparezca cuando ya se haya cargado el navbar/footer
+            // y también se haya actualizado el idioma al que tenga el usuario
+            setTimeout(() => { 
+                document.body.style.display = 'block';
+            }, 200);
+        });
+    </script>
+</html>

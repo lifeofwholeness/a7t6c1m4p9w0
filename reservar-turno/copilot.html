@@ -1,0 +1,45 @@
+<body>
+    <div id="container1" class="container visible">
+  <button id="btnCambiar">Ir al otro container</button>
+</div>
+
+<div id="container2" class="container hidden">
+  <p>¡Hola! Soy el segundo container</p>
+</div>
+
+<style>
+  .container {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const btn = document.getElementById("btnCambiar");
+  const c1 = document.getElementById("container1");
+  const c2 = document.getElementById("container2");
+
+  btn.addEventListener("click", () => {
+    c1.classList.remove("visible");
+    c1.classList.add("hidden");
+
+    c2.classList.remove("hidden");
+    c2.classList.add("visible");
+  });
+</script>
+
+</body>

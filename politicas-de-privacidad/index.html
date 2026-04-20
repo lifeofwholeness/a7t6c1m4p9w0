@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title> Minna Alaya </title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="../codes/header.css">
+        <link rel="stylesheet" href="../codes/footer.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    </head>
+    <body style="display: none;">
+        <div id="header"> </div>
+        
+        <main>
+            <div class="title">
+                Políticas de Privacidad
+            </div>
+            <div class="date">
+                Última modificación: 01 de Abril de 2026
+            </div>
+            <div class="divider"> </div>
+            <div class="subtitle">
+                En Junto a Vos, la privacidad es fundamental.
+                Esta política explica cómo tratamos la información que decides
+                compartir con nosotros.
+            </div>
+
+            <div class="p">
+                <div class="p-title"> 1. Información brindada por el usuario </div>
+                <div class="p-content">
+                    No se requiere iniciar sesión ni crear una cuenta para acceder a las
+                    funciones de este sitio. Solo tratamos la información que tú nos
+                    proporcionas voluntariamente
+                    a través de nuestros formularios de reserva y contacto. Esto incluye
+                    datos básicos de identificación y contacto (como tu nombre, país y
+                    correo electrónico) necesarios para agendar la sesión y comunicarnos
+                    contigo. No recolectamos información personal de forma automática ni
+                    oculta.
+                </div>
+            </div>
+
+            <div class="p">
+                <div class="p-title"> 2. Uso y Protección de Datos </div>
+                <div class="p-content">
+                    Los datos que nos compartes se utilizan únicamente para gestionar tus
+                    turnos y responder a tus mensajes. No utilizamos tu información para
+                    fines distintos a la prestación del servicio solicitado.
+                </div>
+            </div>
+
+            <div class="p">
+                <div class="p-title"> 3. Herramientas de Terceros </div>
+                <div class="p-content">
+                    Para el funcionamiento técnico y el procesamiento de pagos, utilizamos
+                    servicios externos de confianza (como Google para la gestión de datos
+                    de formularios y Mercado Pago o Ko-fi para las transacciones). Estos
+                    terceros manejan la información bajo sus propios estándares de seguridad.
+                    Junto a Vos no almacena tus datos en bases de datos públicas ni los
+                    comparte con otras entidades.
+                </div>
+            </div>
+
+            <div class="p">
+                <div class="p-title"> 4. Tus Derechos </div>
+                <div class="p-content">
+                    Si en algún momento deseas que eliminemos la información que nos enviaste
+                    por formulario, puedes solicitarlo escribiendo a:
+                    <span class="mail">contacto@juntoavos.com</span>.
+                </div>
+            </div>
+
+            <div class="p">
+                <div class="p-title"> 5. Cambios en Esta Política de Privacidad </div>
+                <div class="p-content">
+                    Podemos actualizar esta Política de Privacidad ocasionalmente. Los cambios
+                    significativos se reflejarán directamente en esta página, y te recomendamos
+                    revisar periódicamente para mantenerte informado.
+                </div>
+            </div>
+            
+        </main>
+    
+        <div id="footer"> </div>
+        
+    </body>
+
+    <script>
+        Promise.all([
+            fetch('../codes/header.html').then(res => res.text()),
+            fetch('../codes/footer.html').then(res => res.text())
+        ])
+        .then(([headerHtml, footerHtml]) => {
+            document.getElementById('header').innerHTML = headerHtml;
+            document.getElementById('footer').innerHTML = footerHtml;
+        })
+        .then(() => {
+            // Esperar al siguiente ciclo del event loop para asegurar que el DOM esté actualizado
+            setTimeout(() => {
+/*                const scripts = [
+                    "script",
+                    "language",
+                    "_global/mobile-general"
+                ];
+
+                function loadScriptsSequentially(scripts, index = 0) {
+                    if (index >= scripts.length) return;
+
+                    const script = document.createElement("script");
+                    script.src = scripts[index] + ".js";
+                    script.defer = true; // Asegura que se ejecute después del DOM
+                    script.onload = () => loadScriptsSequentially(scripts, index + 1);
+                    script.onerror = () => console.error(`Error loading ${scripts[index]}`);
+                    document.body.appendChild(script);
+                }
+
+                loadScriptsSequentially(scripts);
+
+                // Ejecutar funciones dependientes del DOM
+                function checkMenu() {
+                    const menuMain = document.getElementById("menuMain");
+                    const menuMainSmall = document.getElementById("menuMainSmall");
+
+                    if (!menuMain || !menuMainSmall) return; // Evitar errores si no existen
+
+                    menuMain.style.display = "flex";
+                    menuMainSmall.style.display = "none";
+
+                    if (menuMain.scrollHeight > menuMain.clientHeight) {
+                        menuMain.style.display = "none";
+                        menuMainSmall.style.display = "flex";
+                    }
+                }
+
+                window.addEventListener("load", checkMenu);
+                window.addEventListener("resize", checkMenu);*/
+
+            }, 0); // Esto asegura que el DOM esté listo
+
+            // Este timeout es para que el body aparezca cuando ya se haya cargado el navbar/footer
+            // y también se haya actualizado el idioma al que tenga el usuario
+            setTimeout(() => { 
+                document.body.style.display = 'block';
+            }, 200);
+        });
+    </script>
+
+</html>

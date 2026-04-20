@@ -1,0 +1,187 @@
+@font-face {
+  font-family: 'logo-title';
+  src: url('/../src/fonts/Merriweather_48pt_SemiCondensed-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'logo-subtitle';
+  src: url('/../src/fonts/CormorantGaramond-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+    /*background: linear-gradient(to right, white, rgb(238, 208, 242))!important;    */
+}
+
+/* ---------- BANNER ---------- */
+
+.divider {
+    height: 2px;
+    width: 40%;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: rgb(218, 218, 218);
+}
+
+
+/* --------- FORM SECTION --------- */
+
+.form {
+    justify-content: center;
+    /*width: 100%;
+    height: 100%;*/
+    margin-bottom: 64px;
+}
+
+.form-content {
+    width: 80%;
+    max-width: 700px;
+    height: auto;
+    justify-content: center;
+    margin: 0 auto;
+    margin-top: 64px;
+    background: linear-gradient(to right, rgb(253, 248, 254), rgb(250, 239, 251));
+    border-radius: 16px;
+    border: 4px solid white;
+    padding-bottom: 32px;
+}
+
+.form-title {
+    width: 100%;
+    padding: 48px 0;
+    text-align: center;
+    align-content: center;
+    font-size: 30px;    
+    font-weight: 500;
+}
+
+.form-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgb(206, 211, 224);
+}
+
+.form .f-name input,
+.form .f-lastname input,
+.form .f-email input,
+.form .f-subject input,
+.form .f-lastname input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.f-row {
+    width: 90%;
+    justify-content: center;
+    margin: 16px auto;
+}
+
+#f-row1 {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    margin-top: 16px;
+}
+
+.form .f-name {
+    width: 40%;
+    display: flex;
+    flex-direction: column;    
+}
+
+.form .f-lastname {
+    width: 50%;
+    display: flex;
+    flex-direction: column;    
+    margin-left: 10%;
+}
+
+.form .f-message {
+    display: flex;
+    flex-direction: column;
+}
+
+.form .f-submit {
+    text-align: center;    
+}
+
+.form .f-button {
+    background-color: rgb(215, 130, 224);
+    color: white;
+    width: fit-content;
+    margin: 0 auto;        
+    border-radius: 32px;
+    padding-top: 14px;
+    padding-bottom: 14px;    
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 18px;
+    margin-top: 48px;
+}
+
+.f-message textarea {
+    resize: none;   /* Desactiva el ícono de redimensionamiento */ 
+    overflow: auto; /* Asegura que aparezca scroll si el contenido excede */
+}
+
+.asterisk {
+    color: red;
+    font-size: 18px;
+    font-weight: bold;
+    align-items: center;
+}
+
+.t-asterisk {
+    width: 90%;
+    color: #444;
+    font-style: italic;
+    margin: 0 auto;
+}
+
+/* ------------ MOBILE ---------- */ 
+
+@media (max-width: 767px) {
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden!important;
+    }
+
+    #f-row1 {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form .f-name {
+        width: 94%; 
+    }
+
+    .form .f-lastname {
+        margin: 0;
+        margin-top: 8px;
+        width: 94%;
+    }
+
+    .form .f-email {
+        width: 94%; 
+    }
+
+    .form .f-subject {
+        margin: 0;
+        width: 94%;
+    }
+
+    .form .f-message {
+        width: 100%;
+    }
+}

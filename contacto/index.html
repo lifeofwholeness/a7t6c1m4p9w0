@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Contactanos</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="../codes/header.css">
+        <link rel="stylesheet" href="../codes/footer.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    </head>
+
+    <body style="display: none;">
+
+        <div id="header"> </div>
+
+        <form class="form" id="contactForm">
+            <div class="form-content">
+                <div class="form-title">
+                    Enviame un mensaje
+                </div>
+
+                <div class="form-divider"> </div>
+
+                <div class="f-row" id="f-row1"> 
+                    <!-- Nombre --> 
+                    <div class="f-name">
+                        <label for="nombre"> Nombre <span class="asterisk">*</span></label> 
+                        <input type="text" id="nombre" name="entry.107067589" required> 
+                    </div>
+
+                    <!-- Apellido --> 
+                    <div class="f-lastname">
+                        <label for="apellido"> Apellido <span class="asterisk">*</span></label> 
+                        <input type="text" id="apellido" name="entry.2083787846" required> 
+                    </div>
+                </div>       
+
+                <div class="f-row" id="f-row2">
+                    <!-- Email --> 
+                    <div class="f-email">
+                        <label for="email"> Email <span class="asterisk">*</span></label> 
+                        <input type="email" id="email" name="entry.1615628873" required> 
+                    </div>
+                </div>    
+
+                <div class="f-row" id="f-row3">
+                    <!-- Asunto --> 
+                    <div class="f-subject">
+                        <label for="subject"> Asunto: </label> 
+                        <input type="text" id="subject" name="entry.1178083869"> 
+                    </div>
+                </div>  
+
+                <div class="f-row" id="f-row4">
+                    <!-- Mensaje --> 
+                    <div class="f-message">
+                        <label for="message"> Mensaje  <span class="asterisk">*</span></label> 
+                        <textarea type="text" id="message" name="entry.2120950341" rows="10" placeholder="Escribí tu consulta" required></textarea>
+                    </div>
+                </div>
+
+                <div class="t-asterisk">
+                    <span class="asterisk">*</span> Campos obligatorios
+                </div>
+
+                <div class="f-submit">
+                    <button type="submit" class="f-button" style="border: none;">
+                        Enviar
+                    </button>
+                </div>
+                
+            </div>
+        </form>        
+
+        <script> 
+            document.getElementById("contactForm").addEventListener("submit", function(e) { 
+                e.preventDefault(); // Evita la redirección automática de Google 
+                
+                const formData = new FormData(this); 
+                
+                fetch("https://docs.google.com/forms/d/e/1FAIpQLSdoJT3Rr5ZaNaolu1k39cuK-T5QjgEJAB7c_Q-z9FrJCGIeuQ/formResponse", { 
+                    method: "POST", 
+                    body: formData, 
+                    mode: "no-cors" // importante para evitar bloqueos 
+                }).then(() => { 
+                    // Redirige a tu página personalizada 
+                    window.location.href = "../gracias/"; 
+                    console.log("El formulario se envio con todos los datos");
+                }).catch(err => { 
+                    console.error("Error al enviar:", err); 
+                    alert("Hubo un problema al enviar el formulario."); 
+                }); 
+            }); 
+        </script>
+
+
+
+
+
+        <!-- <form action="https://docs.google.com/forms/d/e/1FAIpQLSfQjnJA-mv0OUzBEzdc8iYMmGjLxWdeuH04WnYgmcCyQg2r7Q/formResponse" method="POST"> -->
+        <!--<form id="contactForm">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="entry.158200386" required>
+
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" name="entry.1539463544" required>
+
+            <label for="asunto">Asunto:</label>
+            <input type="text" id="asunto" name="entry.2058059874">            
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="entry.1729248155"></textarea>
+
+            <button type="submit">Enviar</button>
+        </form>
+
+        <script> 
+            document.getElementById("contactForm").addEventListener("submit", function(e) { 
+                e.preventDefault(); // Evita la redirección automática de Google 
+                
+                const formData = new FormData(this); 
+                
+                fetch("https://docs.google.com/forms/d/e/1FAIpQLSdoJT3Rr5ZaNaolu1k39cuK-T5QjgEJAB7c_Q-z9FrJCGIeuQ/formResponse", { 
+                    method: "POST", 
+                    body: formData, 
+                    mode: "no-cors" // importante para evitar bloqueos 
+                }).then(() => { 
+                    // Redirige a tu página personalizada 
+                    window.location.href = "../gracias/"; 
+                }).catch(err => { 
+                    console.error("Error al enviar:", err); 
+                    alert("Hubo un problema al enviar el formulario."); 
+                }); 
+            }); 
+        </script>-->
+
+
+        <div id="footer"> </div>
+    </body>
+
+    <script>
+        Promise.all([
+            fetch('../codes/header.html').then(res => res.text()),
+            fetch('../codes/footer.html').then(res => res.text())
+        ])
+        .then(([headerHtml, footerHtml]) => {
+            document.getElementById('header').innerHTML = headerHtml;
+            document.getElementById('footer').innerHTML = footerHtml;
+        })
+        .then(() => {
+            // Esperar al siguiente ciclo del event loop para asegurar que el DOM esté actualizado
+            setTimeout(() => {
+/*                const scripts = [
+                    "script",
+                    "language",
+                    "_global/mobile-general"
+                ];
+
+                function loadScriptsSequentially(scripts, index = 0) {
+                    if (index >= scripts.length) return;
+
+                    const script = document.createElement("script");
+                    script.src = scripts[index] + ".js";
+                    script.defer = true; // Asegura que se ejecute después del DOM
+                    script.onload = () => loadScriptsSequentially(scripts, index + 1);
+                    script.onerror = () => console.error(`Error loading ${scripts[index]}`);
+                    document.body.appendChild(script);
+                }
+
+                loadScriptsSequentially(scripts);
+
+                // Ejecutar funciones dependientes del DOM
+                function checkMenu() {
+                    const menuMain = document.getElementById("menuMain");
+                    const menuMainSmall = document.getElementById("menuMainSmall");
+
+                    if (!menuMain || !menuMainSmall) return; // Evitar errores si no existen
+
+                    menuMain.style.display = "flex";
+                    menuMainSmall.style.display = "none";
+
+                    if (menuMain.scrollHeight > menuMain.clientHeight) {
+                        menuMain.style.display = "none";
+                        menuMainSmall.style.display = "flex";
+                    }
+                }
+
+                window.addEventListener("load", checkMenu);
+                window.addEventListener("resize", checkMenu);*/
+
+            }, 0); // Esto asegura que el DOM esté listo
+
+            // Este timeout es para que el body aparezca cuando ya se haya cargado el navbar/footer
+            // y también se haya actualizado el idioma al que tenga el usuario
+            setTimeout(() => { 
+                document.body.style.display = 'block';
+            }, 200);
+        });
+    </script>
+</html>
