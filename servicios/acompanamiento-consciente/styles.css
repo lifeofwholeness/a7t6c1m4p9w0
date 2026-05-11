@@ -380,8 +380,19 @@ main {
     line-height: 1.75;
 }
 
-.sangria {
-    margin-left: 32px;
+.how .sangria {
+    display: flex;       /* Alinea el guion y el texto en columnas */
+    gap: 8px;           /* Espacio entre el guion y el texto */
+    margin-left: 32px;  /* Sangría respecto al borde */
+    margin-bottom: 8px; /* Espacio entre ítems */
+}
+
+.how .bullet {
+    flex-shrink: 0;     /* Evita que el guion se aplaste si el texto es muy largo */
+}
+
+.how .h-description .text {
+    /* El texto fluirá naturalmente hacia abajo sin volver al borde izquierdo */
 }
 
 .h-icons {
